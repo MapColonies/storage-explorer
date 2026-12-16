@@ -9,6 +9,7 @@ import { get } from 'config';
 import { DEFAULT_SERVER_PORT, SERVICES } from './common/constants';
 
 import { getApp } from './app';
+import { getTerminusOptions } from './terminusOptions';
 
 interface IServerConfig {
   port: string;
@@ -20,8 +21,7 @@ const port: number = parseInt(serverConfig.port) || DEFAULT_SERVER_PORT;
 const app = getApp();
 
 const logger = container.resolve<Logger>(SERVICES.LOGGER);
-const stubHealthcheck = async (): Promise<void> => Promise.resolve();
-const server = createTerminus(createServer(app), { healthChecks: { '/liveness': stubHealthcheck, onSignal: container.resolve('onSignal') } });
+const server = createTerminus(createServer(app), getTerminusOptions(container));
 
 server.listen(port, () => {
   logger.info(`app started on port ${port}`);
