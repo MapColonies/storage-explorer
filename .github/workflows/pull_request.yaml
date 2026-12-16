@@ -66,9 +66,9 @@ jobs:
       - name: Run tests
         run: npm run test
 
-      - uses: actions/upload-artifact@v2
+      - uses: actions/upload-artifact@v6
         with:
-          name: Test Reporters
+          name: Test Reporters ${{ matrix.node }}
           path: reports/**
 
   build_image:
